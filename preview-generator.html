@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopFlow Preview</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .preview-container {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 90%;
+        }
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: #3C50E0;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        h1 {
+            color: #1C274C;
+            font-size: 48px;
+            margin: 0 0 20px;
+            font-weight: 700;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 20px;
+            margin: 0 0 40px;
+            font-weight: 300;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .feature {
+            text-align: center;
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3C50E0;
+            font-size: 24px;
+        }
+        .feature h3 {
+            color: #1C274C;
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+        .feature p {
+            color: #666;
+            margin: 0;
+            font-size: 14px;
+        }
+        .tech-stack {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+        .tech-stack h3 {
+            color: #1C274C;
+            margin: 0 0 20px;
+            font-size: 20px;
+        }
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .tech-badge {
+            background: #f8f9ff;
+            color: #3C50E0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-container">
+        <div class="logo">SF</div>
+        <h1>ShopFlow</h1>
+        <p class="subtitle">Modern E-Commerce Platform</p>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast & Modern</h3>
+                <p>Built with Next.js 14</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎨</div>
+                <h3>Beautiful Design</h3>
+                <p>Responsive & Modern UI</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🛒</div>
+                <h3>E-Commerce Ready</h3>
+                <p>Full shopping experience</p>
+            </div>
+        </div>
+        
+        <div class="tech-stack">
+            <h3>Powered by Modern Technologies</h3>
+            <div class="tech-badges">
+                <span class="tech-badge">Next.js 14</span>
+                <span class="tech-badge">TypeScript</span>
+                <span class="tech-badge">Sanity CMS</span>
+                <span class="tech-badge">Tailwind CSS</span>
+                <span class="tech-badge">Zustand</span>
+                <span class="tech-badge">Clerk Auth</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -111,7 +111,7 @@ const Header = () => {
             <Link className="flex-shrink-0" href="/">
               <Image
                 src="/images/logo/logo.svg"
-                alt="Logo"
+                alt="ShopFlow - Modern E-Commerce Platform"
                 width={219}
                 height={36}
               />

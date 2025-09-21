@@ -1,6 +1,8 @@
 {
-  "name": "next-commerce-community",
-  "version": "0.1.0",
+  "name": "shopflow-ecommerce",
+  "version": "1.0.0",
+  "description": "A modern, full-featured e-commerce solution built with Next.js 14 and Sanity CMS",
+  "author": "Your Name",
   "private": true,
   "scripts": {
     "dev": "next dev",
