@@ -3,39 +3,21 @@ import { Testimonial } from "@/types/testimonial";
 import Image from "next/image";
 
 const SingleItem = ({ testimonial }: { testimonial: Testimonial }) => {
+  const rating = testimonial.rating || 5; // Default to 5 stars if no rating provided
+  
   return (
     <div className="shadow-testimonial bg-white rounded-[10px] py-7.5 px-4 sm:px-8.5 m-1">
       <div className="flex items-center gap-1 mb-5">
-        <Image
-          src="/images/icons/icon-star.svg"
-          alt="star icon"
-          width={15}
-          height={15}
-        />
-        <Image
-          src="/images/icons/icon-star.svg"
-          alt="star icon"
-          width={15}
-          height={15}
-        />
-        <Image
-          src="/images/icons/icon-star.svg"
-          alt="star icon"
-          width={15}
-          height={15}
-        />
-        <Image
-          src="/images/icons/icon-star.svg"
-          alt="star icon"
-          width={15}
-          height={15}
-        />
-        <Image
-          src="/images/icons/icon-star.svg"
-          alt="star icon"
-          width={15}
-          height={15}
-        />
+        {[...Array(5)].map((_, index) => (
+          <Image
+            key={index}
+            src="/images/icons/icon-star.svg"
+            alt="star icon"
+            width={15}
+            height={15}
+            className={index < rating ? "opacity-100" : "opacity-30"}
+          />
+        ))}
       </div>
 
       <p className="text-dark mb-6">{testimonial.review}</p>

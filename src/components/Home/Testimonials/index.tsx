@@ -1,7 +1,8 @@
 "use client";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { useCallback, useRef } from "react";
-import testimonialsData from "./testimonialsData";
+import { useCallback, useRef, useEffect, useState } from "react";
+import { getTestimonials } from "@/sanity/lib/testimonialQueries";
+import { Testimonial } from "@/types/testimonial";
 import Image from "next/image";
 
 // Import Swiper styles
@@ -11,6 +12,26 @@ import SingleItem from "./SingleItem";
 
 const Testimonials = () => {
   const sliderRef = useRef(null);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTestimonials = async () => {
+      try {
+        const data = await getTestimonials();
+        setTestimonials(data);
+      } catch (error) {
+        console.error('Failed to fetch testimonials:', error);
+        // Fallback to static data if Sanity fetch fails
+        const testimonialsData = await import("./testimonialsData");
+        setTestimonials(testimonialsData.default);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTestimonials();
+  }, []);
 
   const handlePrev = useCallback(() => {
     if (!sliderRef.current) return;
@@ -83,31 +104,37 @@ const Testimonials = () => {
               </div>
             </div>
 
-            <Swiper
-              ref={sliderRef}
-              slidesPerView={3}
-              spaceBetween={20}
-              breakpoints={{
-                // when window width is >= 640px
-                0: {
-                  slidesPerView: 1,
-                },
-                1000: {
-                  slidesPerView: 2,
-                  // spaceBetween: 4,
-                },
-                // when window width is >= 768px
-                1200: {
-                  slidesPerView: 3,
-                },
-              }}
-            >
-              {testimonialsData.map((item, key) => (
-                <SwiperSlide key={key}>
-                  <SingleItem testimonial={item} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
+            {loading ? (
+              <div className="flex justify-center items-center py-12">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue"></div>
+              </div>
+            ) : (
+              <Swiper
+                ref={sliderRef}
+                slidesPerView={3}
+                spaceBetween={20}
+                breakpoints={{
+                  // when window width is >= 640px
+                  0: {
+                    slidesPerView: 1,
+                  },
+                  1000: {
+                    slidesPerView: 2,
+                    // spaceBetween: 4,
+                  },
+                  // when window width is >= 768px
+                  1200: {
+                    slidesPerView: 3,
+                  },
+                }}
+              >
+                {testimonials.map((item, key) => (
+                  <SwiperSlide key={item._id || key}>
+                    <SingleItem testimonial={item} />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            )}
           </div>
         </div>
       </div>

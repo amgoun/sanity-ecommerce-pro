@@ -14,6 +14,8 @@ import {reviewType} from './reviewType'
 import {orderType} from './orderType'
 import {customerType} from './customerType'
 import {discountCodeType} from './discountCodeType'
+import {testimonialType} from './testimonialType'
+import {siteSettingsType} from './siteSettingsType'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -31,5 +33,9 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     orderType,
     customerType,
     discountCodeType,
+    testimonialType,
+
+    // Singleton
+    siteSettingsType,
   ],
 }

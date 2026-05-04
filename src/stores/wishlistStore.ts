@@ -1,8 +1,9 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { ecommerceToasts } from '@/lib/toast';
 
 export interface WishListItem {
-  id: number;
+  id: string;
   title: string;
   price: number;
   discountedPrice: number;
@@ -17,7 +18,7 @@ export interface WishListItem {
 interface WishlistState {
   items: WishListItem[];
   addItemToWishlist: (item: WishListItem) => void;
-  removeItemFromWishlist: (id: number) => void;
+  removeItemFromWishlist: (id: string) => void;
   removeAllItemsFromWishlist: () => void;
 }
 
@@ -31,6 +32,7 @@ export const useWishlistStore = create<WishlistState>()(
           const existingItem = state.items.find((wishlistItem) => wishlistItem.id === item.id);
           
           if (existingItem) {
+            ecommerceToasts.addToWishlist(item.title);
             return {
               items: state.items.map((wishlistItem) =>
                 wishlistItem.id === item.id
@@ -39,6 +41,7 @@ export const useWishlistStore = create<WishlistState>()(
               ),
             };
           } else {
+            ecommerceToasts.addToWishlist(item.title);
             return {
               items: [...state.items, item],
             };
@@ -47,9 +50,15 @@ export const useWishlistStore = create<WishlistState>()(
       },
       
       removeItemFromWishlist: (id) => {
-        set((state) => ({
-          items: state.items.filter((item) => item.id !== id),
-        }));
+        set((state) => {
+          const item = state.items.find((item) => item.id === id);
+          if (item) {
+            ecommerceToasts.removeFromWishlist(item.title);
+          }
+          return {
+            items: state.items.filter((item) => item.id !== id),
+          };
+        });
       },
       
       removeAllItemsFromWishlist: () => {

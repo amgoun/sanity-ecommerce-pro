@@ -1,17 +1,17 @@
-# Professional E-Commerce Platform - ShopFlow
+# Professional E-Commerce Platform - NovaShop
 
 A modern, full-featured e-commerce solution built with Next.js 14, featuring dynamic content management through Sanity CMS, advanced shopping cart functionality, and a beautiful, responsive design.
 
-![ShopFlow Preview](https://via.placeholder.com/800x400/3C50E0/FFFFFF?text=ShopFlow+E-Commerce+Platform)
+![NovaShop Preview](https://via.placeholder.com/800x400/3C50E0/FFFFFF?text=NovaShop+E-Commerce+Platform)
 
 ## 🚀 Live Demo
 
-Experience the full functionality of ShopFlow:
+Experience the full functionality of NovaShop:
 **[View Live Demo](https://your-demo-link.com/)**
 
 ## 🌐 Project Website
 
-Learn more about ShopFlow and its capabilities:
+Learn more about NovaShop and its capabilities:
 **[Visit Project Website](https://your-website.com/)**
 
 ## ✨ Key Features
@@ -37,7 +37,7 @@ Learn more about ShopFlow and its capabilities:
 
 ## 📊 Feature Comparison
 
-| ✨ Features | 🎁 ShopFlow Standard | 🔥 ShopFlow Pro |
+| ✨ Features | 🎁 NovaShop Standard | 🔥 NovaShop Pro |
 |-------------|---------------------|-----------------|
 | Next.js Pages | Static & Dynamic | Full Dynamic Boilerplate |
 | Components | Core Components | Complete Component Library |
@@ -52,8 +52,8 @@ Learn more about ShopFlow and its capabilities:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/shopflow.git
-   cd shopflow
+   git clone https://github.com/yourusername/novashop.git
+   cd novashop
    ```
 
 2. **Install dependencies**
@@ -105,7 +105,7 @@ src/
 
 ## 🎨 Customization
 
-ShopFlow is designed to be easily customizable:
+NovaShop is designed to be easily customizable:
 
 - **Styling**: Modify Tailwind CSS classes or add custom styles
 - **Content**: Use Sanity Studio to manage products, categories, and content
@@ -114,7 +114,7 @@ ShopFlow is designed to be easily customizable:
 
 ## 📱 Responsive Design
 
-ShopFlow is fully responsive and optimized for:
+NovaShop is fully responsive and optimized for:
 - 📱 Mobile devices (320px+)
 - 📱 Tablets (768px+)
 - 💻 Desktop (1024px+)
@@ -150,7 +150,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📞 Support
 
 - **Documentation**: [View Documentation](https://your-docs-link.com/)
-- **Issues**: [GitHub Issues](https://github.com/yourusername/shopflow/issues)
+- **Issues**: [GitHub Issues](https://github.com/yourusername/novashop/issues)
 - **Email**: support@yourwebsite.com
 
 ## 🙏 Acknowledgments

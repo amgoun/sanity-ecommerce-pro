@@ -1,8 +1,16 @@
+"use client";
 import React, { useState } from "react";
 import { ArrowDownIcon } from "@radix-ui/react-icons";
+import { useUser } from "@clerk/nextjs";
 
 const Login = () => {
   const [dropdown, setDropdown] = useState(false);
+  const { user, isLoaded } = useUser();
+
+  // Don't show login section if user is already logged in
+  if (isLoaded && user) {
+    return null;
+  }
 
   return (
     <div className="bg-white shadow-1 rounded-[10px]">

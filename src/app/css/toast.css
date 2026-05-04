@@ -1,0 +1,205 @@
+/* Custom Toast Styles for NovaShop */
+
+/* Toast Container */
+.Toastify__toast-container {
+  z-index: 9999;
+  font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Base Toast Styles */
+.custom-toast {
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 64px;
+}
+
+.custom-toast-body {
+  padding: 16px;
+  font-weight: 500;
+}
+
+/* Success Toast */
+.toast-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border-left: 4px solid #047857;
+}
+
+.toast-success .Toastify__toast-icon {
+  color: #d1fae5;
+}
+
+/* Error Toast */
+.toast-error {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  border-left: 4px solid #b91c1c;
+}
+
+.toast-error .Toastify__toast-icon {
+  color: #fecaca;
+}
+
+/* Warning Toast */
+.toast-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  border-left: 4px solid #b45309;
+}
+
+.toast-warning .Toastify__toast-icon {
+  color: #fed7aa;
+}
+
+/* Info Toast */
+.toast-info {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  border-left: 4px solid #1d4ed8;
+}
+
+.toast-info .Toastify__toast-icon {
+  color: #dbeafe;
+}
+
+/* Loading Toast */
+.toast-loading {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+  border-left: 4px solid #374151;
+}
+
+.toast-loading .Toastify__toast-icon {
+  color: #e5e7eb;
+}
+
+/* Progress Bar */
+.custom-toast-progress {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.toast-success .Toastify__progress-bar {
+  background: #047857;
+}
+
+.toast-error .Toastify__progress-bar {
+  background: #b91c1c;
+}
+
+.toast-warning .Toastify__progress-bar {
+  background: #b45309;
+}
+
+.toast-info .Toastify__progress-bar {
+  background: #1d4ed8;
+}
+
+.toast-loading .Toastify__progress-bar {
+  background: #374151;
+}
+
+/* Close Button */
+.Toastify__close-button {
+  color: rgba(255, 255, 255, 0.8);
+  opacity: 1;
+}
+
+.Toastify__close-button:hover {
+  color: white;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .Toastify__toast-container {
+    width: calc(100vw - 32px);
+    left: 16px;
+    right: 16px;
+    margin: 0;
+  }
+  
+  .custom-toast {
+    margin-bottom: 8px;
+    border-radius: 8px;
+  }
+  
+  .custom-toast-body {
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .custom-toast {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Animation Enhancements */
+.Toastify__toast--success {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.Toastify__toast--error {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.Toastify__toast--warning {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.Toastify__toast--info {
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Custom Icons Enhancement */
+.Toastify__toast-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+}
+
+/* NovaShop brand colors */
+:root {
+  --novashop-primary: #010101;
+  --novashop-success: #10b981;
+  --novashop-error: #ef4444;
+  --novashop-warning: #f59e0b;
+  --novashop-info: #3b82f6;
+}
+
+/* Special E-commerce Toast Styles */
+.toast-cart {
+  background: linear-gradient(135deg, var(--novashop-primary) 0%, #1a1a1a 100%);
+  color: white;
+  border-left: 4px solid #1d4ed8;
+}
+
+.toast-order {
+  background: linear-gradient(135deg, var(--novashop-success) 0%, #059669 100%);
+  color: white;
+  border-left: 4px solid #047857;
+}
+
+.toast-payment {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  color: white;
+  border-left: 4px solid #6d28d9;
+}

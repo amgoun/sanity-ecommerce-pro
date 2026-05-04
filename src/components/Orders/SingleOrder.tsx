@@ -37,11 +37,15 @@ const SingleOrder = ({ orderItem, smallView }: any) => {
               className={`inline-block text-custom-sm  py-0.5 px-2.5 rounded-[30px] capitalize ${
                 orderItem.status === "delivered"
                   ? "text-green bg-green-light-6"
-                  : orderItem.status === "on-hold"
-                  ? "text-red bg-red-light-6"
+                  : orderItem.status === "shipped"
+                  ? "text-blue bg-blue-light-6"
                   : orderItem.status === "processing"
                   ? "text-yellow bg-yellow-light-4"
-                  : "Unknown Status"
+                  : orderItem.status === "cancelled"
+                  ? "text-red bg-red-light-6"
+                  : orderItem.status === "pending"
+                  ? "text-gray bg-gray-light-6"
+                  : "text-gray bg-gray-light-6"
               }`}
             >
               {orderItem.status}
@@ -88,11 +92,15 @@ const SingleOrder = ({ orderItem, smallView }: any) => {
                   className={`inline-block text-custom-sm  py-0.5 px-2.5 rounded-[30px] capitalize ${
                     orderItem.status === "delivered"
                       ? "text-green bg-green-light-6"
-                      : orderItem.status === "on-hold"
-                      ? "text-red bg-red-light-6"
+                      : orderItem.status === "shipped"
+                      ? "text-blue bg-blue-light-6"
                       : orderItem.status === "processing"
                       ? "text-yellow bg-yellow-light-4"
-                      : "Unknown Status"
+                      : orderItem.status === "cancelled"
+                      ? "text-red bg-red-light-6"
+                      : orderItem.status === "pending"
+                      ? "text-gray bg-gray-light-6"
+                      : "text-gray bg-gray-light-6"
                   }`}
                 >
                   {orderItem.status}

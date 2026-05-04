@@ -5,6 +5,7 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { useSignUp } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
+import { ecommerceToasts } from "@/lib/toast";
 
 const Signup = () => {
   const { isLoaded, signUp, setActive } = useSignUp();
@@ -38,10 +39,13 @@ const Signup = () => {
         setPendingVerification(true);
       } else if (result.status === "complete") {
         await setActive({ session: result.createdSessionId });
+        ecommerceToasts.signupSuccess();
         router.push("/");
       }
     } catch (err: any) {
-      setError(err.errors?.[0]?.message || "An error occurred during sign up");
+      const errorMessage = err.errors?.[0]?.message || "An error occurred during sign up";
+      setError(errorMessage);
+      ecommerceToasts.error(errorMessage);
     } finally {
       setIsLoading(false);
     }
@@ -58,10 +62,13 @@ const Signup = () => {
 
       if (result.status === "complete") {
         await setActive({ session: result.createdSessionId });
+        ecommerceToasts.signupSuccess();
         router.push("/");
       }
     } catch (err: any) {
-      setError(err.errors?.[0]?.message || "Invalid verification code");
+      const errorMessage = err.errors?.[0]?.message || "Invalid verification code";
+      setError(errorMessage);
+      ecommerceToasts.error(errorMessage);
     }
   };
 

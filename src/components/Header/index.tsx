@@ -5,6 +5,7 @@ import CustomSelect from "./CustomSelect";
 import { menuData } from "./menuData";
 import Dropdown from "./Dropdown";
 import { useCartStore } from "@/stores/cartStore";
+import { useWishlistStore } from "@/stores/wishlistStore";
 import { useCartModalContext } from "@/app/context/CartSidebarModalContext";
 import Image from "next/image";
 import { MagnifyingGlassIcon, MobileIcon, PersonIcon, HeartIcon } from "@radix-ui/react-icons";
@@ -12,17 +13,20 @@ import { MagnifyingGlassIcon, MobileIcon, PersonIcon, HeartIcon } from "@radix-u
 import { ShoppingCartIcon } from '@heroicons/react/24/outline'
 import { useUser, useClerk } from "@clerk/nextjs";
 import { Category } from "@/types/category";
+import SearchInput from "@/components/Search/SearchInput";
 
-const Header = () => {
-  const [searchQuery, setSearchQuery] = useState("");
+interface HeaderProps {
+  categories: Category[];
+}
+
+const Header = ({ categories }: HeaderProps) => {
   const [navigationOpen, setNavigationOpen] = useState(false);
   const [stickyMenu, setStickyMenu] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
   const { openCartModal } = useCartModalContext();
 
   const { items: cartItems, getTotalPrice } = useCartStore();
+  const { items: wishlistItems } = useWishlistStore();
   const totalPrice = getTotalPrice();
   const { user, isLoaded } = useUser();
   const { signOut } = useClerk();
@@ -36,27 +40,6 @@ const Header = () => {
     setUserDropdownOpen(false);
   };
 
-  // Fetch categories from API
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const response = await fetch('/api/categories');
-        const result = await response.json();
-        
-        if (result.success) {
-          setCategories(result.data);
-        } else {
-          console.error('Failed to fetch categories:', result.error);
-        }
-      } catch (error) {
-        console.error('Error fetching categories:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCategories();
-  }, []);
 
   // Sticky menu
   const handleStickyMenu = () => {
@@ -96,92 +79,43 @@ const Header = () => {
   return (
     <header
       className={`fixed left-0 top-0 w-full z-9999 bg-white transition-all ease-in-out duration-300 ${
-        stickyMenu && "shadow"
+        stickyMenu ? "shadow-1 border-b border-gray-3" : "border-b border-gray-3"
       }`}
     >
       <div className="max-w-[1170px] mx-auto px-4 sm:px-7.5 xl:px-0">
         {/* <!-- header top start --> */}
         <div
-          className={`flex flex-col lg:flex-row gap-5 items-end lg:items-center xl:justify-between ease-out duration-200 ${
-            stickyMenu ? "py-4" : "py-6"
+          className={`flex flex-row items-center justify-between gap-4 ease-out duration-200 ${
+            stickyMenu ? "py-3" : "py-4"
           }`}
         >
-          {/* <!-- header top left --> */}
-          <div className="xl:w-auto flex-col sm:flex-row w-full flex sm:justify-between sm:items-center gap-5 sm:gap-10">
-            <Link className="flex-shrink-0" href="/">
-              <Image
-                src="/images/logo/logo.svg"
-                alt="ShopFlow - Modern E-Commerce Platform"
-                width={219}
-                height={36}
-              />
-            </Link>
+          {/* Logo */}
+          <Link className="flex-shrink-0" href="/">
+            <Image
+              src="/images/logo/logo.svg"
+              alt="NovaShop - Modern E-Commerce Platform"
+              width={160}
+              height={30}
+            />
+          </Link>
 
-            <div className="max-w-[475px] w-full">
-              <form>
-                <div className="flex items-center">
-                  <CustomSelect options={options} />
-
-                  <div className="relative max-w-[333px] sm:min-w-[333px] w-full">
-                    {/* <!-- divider --> */}
-                    <span className="absolute left-0 top-1/2 -translate-y-1/2 inline-block w-px h-5.5 bg-gray-4"></span>
-                    <input
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      value={searchQuery}
-                      type="search"
-                      name="search"
-                      id="search"
-                      placeholder="I am shopping for..."
-                      autoComplete="off"
-                      className="custom-search w-full rounded-r-[5px] bg-gray-1 !border-l-0 border border-gray-3 py-2.5 pl-4 pr-10 outline-none ease-in duration-200"
-                    />
-
-                    <button
-                      id="search-btn"
-                      aria-label="Search"
-                      className="flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 ease-in duration-200 hover:text-blue"
-                    >
-                      <MagnifyingGlassIcon className="w-[18px] h-[18px]" />
-                    </button>
-                  </div>
-                </div>
-              </form>
-            </div>
+          {/* Search */}
+          <div className="relative flex-1 max-w-[500px]">
+            <SearchInput
+              placeholder="Search..."
+              className="w-full"
+              showSuggestions={true}
+            />
           </div>
 
-          {/* <!-- header top right --> */}
-          <div className="flex w-full lg:w-auto items-center gap-7.5">
-            <div className="hidden xl:flex items-center gap-3.5">
-              <MobileIcon className="w-6 h-6" />
-
-              <div>
-                <span className="block text-2xs text-dark-4 uppercase">
-                  24/7 SUPPORT
-                </span>
-                <p className="font-medium text-custom-sm text-dark">
-                  (+965) 7492-3477
-                </p>
-              </div>
-            </div>
-
-            {/* <!-- divider --> */}
-            <span className="hidden xl:block w-px h-7.5 bg-gray-4"></span>
-
-            <div className="flex w-full lg:w-auto justify-between items-center gap-5">
-              <div className="flex items-center gap-5">
+          {/* Right icons */}
+          <div className="flex items-center gap-5 flex-shrink-0">
                 {/* User Account Section */}
                 {!isLoaded ? (
                   // Loading state
                   <div className="flex items-center gap-2.5">
                     <PersonIcon className="w-6 h-6" />
-                    <div>
-                      <span className="block text-2xs text-dark-4 uppercase">
-                        account
-                      </span>
-                      <p className="font-medium text-custom-sm text-dark">
-                        Loading...
-                      </p>
-                    </div>
+                    <p className="font-medium text-custom-sm text-dark whitespace-nowrap">Loading...</p>
                   </div>
                 ) : user ? (
                   // Logged in user
@@ -190,19 +124,14 @@ const Header = () => {
                       onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                       className="flex items-center gap-2.5"
                     >
-                      <div className="w-6 h-6 rounded-full bg-blue flex items-center justify-center">
-                        <span className="text-white text-xs font-medium">
+                      <div className="w-8 h-8 rounded-full bg-gray-2 border border-gray-3 flex items-center justify-center overflow-hidden">
+                        <span className="text-dark text-xs font-semibold">
                           {user.firstName?.charAt(0) || user.emailAddresses[0]?.emailAddress.charAt(0).toUpperCase()}
                         </span>
                       </div>
-                      <div>
-                        <span className="block text-2xs text-dark-4 uppercase">
-                          account
-                        </span>
-                        <p className="font-medium text-custom-sm text-dark">
-                          {user.firstName || user.emailAddresses[0]?.emailAddress}
-                        </p>
-                      </div>
+                      <p className="font-medium text-custom-sm text-dark whitespace-nowrap">
+                        {user.firstName || user.emailAddresses[0]?.emailAddress}
+                      </p>
                     </button>
 
                     {/* User Dropdown */}
@@ -230,6 +159,14 @@ const Header = () => {
                         >
                           My Orders
                         </Link>
+                        <div className="border-t border-gray-3 my-1"></div>
+                        <Link
+                          href="/admin"
+                          className="block px-4 py-2 text-sm text-blue hover:bg-blue-light-5 font-medium"
+                          onClick={() => setUserDropdownOpen(false)}
+                        >
+                          🔧 Admin Dashboard
+                        </Link>
                         <button
                           onClick={handleSignOut}
                           className="block w-full text-left px-4 py-2 text-sm text-dark hover:bg-gray-1"
@@ -243,39 +180,34 @@ const Header = () => {
                   // Not logged in
                   <Link href="/signin" className="flex items-center gap-2.5">
                     <PersonIcon className="w-6 h-6" />
-                    <div>
-                      <span className="block text-2xs text-dark-4 uppercase">
-                        account
-                      </span>
-                      <p className="font-medium text-custom-sm text-dark">
-                        Sign In
-                      </p>
-                    </div>
+                    <p className="font-medium text-custom-sm text-dark whitespace-nowrap">Sign In / Register</p>
                   </Link>
                 )}
 
+                {/* Favorites/Wishlist Icon */}
+                <Link href="/wishlist" className="flex items-center gap-2.5">
+                  <div className="relative">
+                    <HeartIcon className="w-6 h-6" />
+                    <span className="flex items-center justify-center font-semibold text-2xs absolute -right-2 -top-2 bg-yellow text-dark w-4.5 h-4.5 rounded-full">
+                      {wishlistItems.length}
+                    </span>
+                  </div>
+                  <p className="font-medium text-custom-sm text-dark whitespace-nowrap">Favorites</p>
+                </Link>
+
+                {/* Cart Icon */}
                 <button
                   onClick={handleOpenCartModal}
                   className="flex items-center gap-2.5"
                 >
-                  <span className="inline-block relative">
-                    <ShoppingCartIcon className="w-6 h-6 " />
-
-                    <span className="flex items-center justify-center font-medium text-2xs absolute -right-2 -top-2.5 bg-blue w-4.5 h-4.5 rounded-full text-white">
+                  <div className="relative">
+                    <ShoppingCartIcon className="w-6 h-6" />
+                    <span className="flex items-center justify-center font-semibold text-2xs absolute -right-2 -top-2 bg-yellow text-dark w-4.5 h-4.5 rounded-full">
                       {cartItems.length}
                     </span>
-                  </span>
-
-                  <div>
-                    <span className="block text-2xs text-dark-4 uppercase">
-                      cart
-                    </span>
-                    <p className="font-medium text-custom-sm text-dark">
-                      ${totalPrice}
-                    </p>
                   </div>
+                  <p className="font-medium text-custom-sm text-dark whitespace-nowrap">My Cart</p>
                 </button>
-              </div>
 
               {/* <!-- Hamburger Toggle BTN --> */}
               <button
@@ -318,13 +250,12 @@ const Header = () => {
                 </span>
               </button>
               {/* //   <!-- Hamburger Toggle BTN --> */}
-            </div>
           </div>
         </div>
         {/* <!-- header top end --> */}
       </div>
 
-      <div className="border-t border-gray-3">
+      <div className="border-t border-gray-3/60">
         <div className="max-w-[1170px] mx-auto px-4 sm:px-7.5 xl:px-0">
           <div className="flex items-center justify-between">
             {/* <!--=== Main Nav Start ===--> */}
@@ -347,12 +278,12 @@ const Header = () => {
                     ) : (
                       <li
                         key={i}
-                        className="group relative before:w-0 before:h-[3px] before:bg-blue before:absolute before:left-0 before:top-0 before:rounded-b-[3px] before:ease-out before:duration-200 hover:before:w-full "
+                        className="group relative before:w-0 before:h-[2px] before:bg-dark before:absolute before:left-0 before:bottom-0 before:rounded-t-[2px] before:ease-out before:duration-200 hover:before:w-full"
                       >
                         <Link
                           href={menuItem.path}
-                          className={`hover:text-blue text-custom-sm font-medium text-dark flex ${
-                            stickyMenu ? "xl:py-4" : "xl:py-6"
+                          className={`hover:text-dark-2 text-custom-sm font-medium text-dark-3 flex ${
+                            stickyMenu ? "xl:py-4" : "xl:py-5"
                           }`}
                         >
                           {menuItem.title}
@@ -367,28 +298,13 @@ const Header = () => {
             {/* // <!--=== Main Nav End ===--> */}
 
             {/* // <!--=== Nav Right Start ===--> */}
-            <div className="hidden xl:block">
-              <ul className="flex items-center gap-5.5">
-                <li className="py-4">
-                  <a
-                    href="#"
-                    className="flex items-center gap-1.5 font-medium text-custom-sm text-dark hover:text-blue"
-                  >
-                    <MobileIcon className="w-4 h-4" />
-                    Recently Viewed
-                  </a>
-                </li>
-
-                <li className="py-4">
-                  <Link
-                    href="/wishlist"
-                    className="flex items-center gap-1.5 font-medium text-custom-sm text-dark hover:text-blue"
-                  >
-                    <HeartIcon className="w-4 h-4" />
-                    Wishlist
-                  </Link>
-                </li>
-              </ul>
+            <div className="hidden xl:flex items-center gap-5">
+              <span className="text-custom-sm font-medium text-dark">
+                Best Selling
+              </span>
+              <span className="bg-red text-white text-xs font-medium px-2 py-1 rounded">
+                SALE
+              </span>
             </div>
             {/* <!--=== Nav Right End ===--> */}
           </div>

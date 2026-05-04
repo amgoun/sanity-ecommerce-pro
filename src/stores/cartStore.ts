@@ -1,8 +1,9 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { ecommerceToasts } from '@/lib/toast';
 
 export interface CartItem {
-  id: number;
+  id: string;
   title: string;
   price: number;
   discountedPrice: number;
@@ -52,9 +53,10 @@ interface CartState {
   appliedDiscountCode: DiscountCode | null;
   discountAmount: number;
   addItemToCart: (item: CartItem) => void;
-  removeItemFromCart: (id: number) => void;
-  updateCartItemQuantity: (id: number, quantity: number) => void;
+  removeItemFromCart: (id: string) => void;
+  updateCartItemQuantity: (id: string, quantity: number) => void;
   removeAllItemsFromCart: () => void;
+  clearCart: () => void;
   getTotalPrice: () => number;
   getSubtotalPrice: () => number;
   applyDiscountCode: (code: string) => Promise<{ success: boolean; message: string; discountCode?: DiscountCode }>;
@@ -74,6 +76,7 @@ export const useCartStore = create<CartState>()(
           const existingItem = state.items.find((cartItem) => cartItem.id === item.id);
           
           if (existingItem) {
+            ecommerceToasts.addToCart(item.title);
             return {
               items: state.items.map((cartItem) =>
                 cartItem.id === item.id
@@ -82,6 +85,7 @@ export const useCartStore = create<CartState>()(
               ),
             };
           } else {
+            ecommerceToasts.addToCart(item.title);
             return {
               items: [...state.items, item],
             };
@@ -90,9 +94,15 @@ export const useCartStore = create<CartState>()(
       },
       
       removeItemFromCart: (id) => {
-        set((state) => ({
-          items: state.items.filter((item) => item.id !== id),
-        }));
+        set((state) => {
+          const item = state.items.find((item) => item.id === id);
+          if (item) {
+            ecommerceToasts.removeFromCart(item.title);
+          }
+          return {
+            items: state.items.filter((item) => item.id !== id),
+          };
+        });
       },
       
       updateCartItemQuantity: (id, quantity) => {
@@ -105,6 +115,15 @@ export const useCartStore = create<CartState>()(
       
       removeAllItemsFromCart: () => {
         set({ items: [] });
+      },
+      
+      clearCart: () => {
+        ecommerceToasts.cartCleared();
+        set({ 
+          items: [], 
+          appliedDiscountCode: null, 
+          discountAmount: 0 
+        });
       },
       
       getTotalPrice: () => {

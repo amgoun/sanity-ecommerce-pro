@@ -233,6 +233,37 @@ export const productType = defineType({
       type: 'datetime',
       initialValue: () => new Date().toISOString(),
     }),
+    // Business Logic Fields
+    defineField({
+      name: 'salesCount',
+      title: 'Total Sales Count',
+      type: 'number',
+      initialValue: 0,
+      validation: (Rule) => Rule.min(0),
+      description: 'Automatically updated based on orders',
+    }),
+    defineField({
+      name: 'isBestSeller',
+      title: 'Manual Best Seller',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Manually promote as best seller (overrides automatic calculation)',
+    }),
+    defineField({
+      name: 'isNewArrival',
+      title: 'Manual New Arrival',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Manually promote as new arrival (overrides automatic calculation)',
+    }),
+    defineField({
+      name: 'promotionPriority',
+      title: 'Promotion Priority',
+      type: 'number',
+      initialValue: 0,
+      validation: (Rule) => Rule.min(0).max(100),
+      description: 'Higher numbers appear first in promotions (0-100)',
+    }),
   ],
   preview: {
     select: {

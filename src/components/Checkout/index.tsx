@@ -1,14 +1,42 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Breadcrumb from "../Common/Breadcrumb";
 import Login from "./Login";
 import Shipping from "./Shipping";
 import ShippingMethod from "./ShippingMethod";
 import PaymentMethod from "./PaymentMethod";
 import Coupon from "./Coupon";
+import { useCartStore } from "@/stores/cartStore";
 import Billing from "./Billing";
 
 const Checkout = () => {
+  const { items: cartItems, getTotalPrice, getSubtotalPrice } = useCartStore();
+  const totalPrice = getTotalPrice();
+  const subtotalPrice = getSubtotalPrice();
+  const shippingFee = 15.00; // You can make this dynamic later
+  const router = useRouter();
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState("stripe");
+
+  // Redirect to cart if empty
+  useEffect(() => {
+    if (cartItems.length === 0) {
+      router.push('/cart');
+    }
+  }, [cartItems.length, router]);
+
+  // Show loading or redirect message if cart is empty
+  if (cartItems.length === 0) {
+    return (
+      <div className="min-h-screen bg-gray-2 flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-xl font-semibold text-gray-900 mb-2">Redirecting to cart...</h2>
+          <p className="text-gray-600">Your cart is empty. Please add items before checkout.</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       <Breadcrumb title={"Checkout"} pages={["checkout"]} />
@@ -68,57 +96,54 @@ const Checkout = () => {
                       </div>
                     </div>
 
-                    {/* <!-- product item --> */}
-                    <div className="flex items-center justify-between py-5 border-b border-gray-3">
-                      <div>
-                        <p className="text-dark">iPhone 14 Plus , 6/128GB</p>
+                    {/* <!-- dynamic cart items --> */}
+                    {cartItems.length > 0 ? (
+                      cartItems.map((item, index) => (
+                        <div key={index} className="flex items-center justify-between py-5 border-b border-gray-3">
+                          <div>
+                            <p className="text-dark">{item.title}</p>
+                            {item.quantity > 1 && (
+                              <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
+                            )}
+                          </div>
+                          <div>
+                            <p className="text-dark text-right">
+                              ${(item.discountedPrice * item.quantity).toFixed(2)}
+                            </p>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="flex items-center justify-center py-8">
+                        <p className="text-gray-500">Your cart is empty</p>
                       </div>
-                      <div>
-                        <p className="text-dark text-right">$899.00</p>
-                      </div>
-                    </div>
+                    )}
 
-                    {/* <!-- product item --> */}
-                    <div className="flex items-center justify-between py-5 border-b border-gray-3">
-                      <div>
-                        <p className="text-dark">Asus RT Dual Band Router</p>
+                    {/* <!-- shipping fee --> */}
+                    {cartItems.length > 0 && (
+                      <div className="flex items-center justify-between py-5 border-b border-gray-3">
+                        <div>
+                          <p className="text-dark">Shipping Fee</p>
+                        </div>
+                        <div>
+                          <p className="text-dark text-right">${shippingFee.toFixed(2)}</p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-dark text-right">$129.00</p>
-                      </div>
-                    </div>
-
-                    {/* <!-- product item --> */}
-                    <div className="flex items-center justify-between py-5 border-b border-gray-3">
-                      <div>
-                        <p className="text-dark">Havit HV-G69 USB Gamepad</p>
-                      </div>
-                      <div>
-                        <p className="text-dark text-right">$29.00</p>
-                      </div>
-                    </div>
-
-                    {/* <!-- product item --> */}
-                    <div className="flex items-center justify-between py-5 border-b border-gray-3">
-                      <div>
-                        <p className="text-dark">Shipping Fee</p>
-                      </div>
-                      <div>
-                        <p className="text-dark text-right">$15.00</p>
-                      </div>
-                    </div>
+                    )}
 
                     {/* <!-- total --> */}
-                    <div className="flex items-center justify-between pt-5">
-                      <div>
-                        <p className="font-medium text-lg text-dark">Total</p>
+                    {cartItems.length > 0 && (
+                      <div className="flex items-center justify-between pt-5">
+                        <div>
+                          <p className="font-medium text-lg text-dark">Total</p>
+                        </div>
+                        <div>
+                          <p className="font-medium text-lg text-dark text-right">
+                            ${(totalPrice + shippingFee).toFixed(2)}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="font-medium text-lg text-dark text-right">
-                          $1072.00
-                        </p>
-                      </div>
-                    </div>
+                    )}
                   </div>
                 </div>
 
@@ -129,15 +154,20 @@ const Checkout = () => {
                 <ShippingMethod />
 
                 {/* <!-- payment box --> */}
-                <PaymentMethod />
+                <PaymentMethod 
+                  selectedPaymentMethod={selectedPaymentMethod}
+                  onPaymentMethodChange={setSelectedPaymentMethod}
+                />
 
-                {/* <!-- checkout button --> */}
-                <button
-                  type="submit"
-                  className="w-full flex justify-center font-medium text-white bg-blue py-3 px-6 rounded-md ease-out duration-200 hover:bg-blue-dark mt-7.5"
-                >
-                  Process to Checkout
-                </button>
+                {/* <!-- checkout button - only show for non-Stripe payment methods --> */}
+                {selectedPaymentMethod !== "stripe" && (
+                  <button
+                    type="submit"
+                    className="w-full flex justify-center font-medium text-white bg-blue py-3 px-6 rounded-md ease-out duration-200 hover:bg-blue-dark mt-7.5"
+                  >
+                    Process to Checkout
+                  </button>
+                )}
               </div>
             </div>
           </form>

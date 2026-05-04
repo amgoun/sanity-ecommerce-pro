@@ -51,6 +51,19 @@ export const orderType = defineType({
               type: 'reference',
               to: {type: 'product'},
               title: 'Product',
+              description: 'Reference to product in Sanity (for dynamic products)',
+            }),
+            defineField({
+              name: 'productName',
+              type: 'string',
+              title: 'Product Name',
+              description: 'Product name (used for static/demo products without Sanity reference)',
+            }),
+            defineField({
+              name: 'productId',
+              type: 'string',
+              title: 'Product ID',
+              description: 'Product identifier (for static/demo products)',
             }),
             defineField({
               name: 'quantity',
@@ -240,6 +253,12 @@ export const orderType = defineType({
       name: 'trackingNumber',
       title: 'Tracking Number',
       type: 'string',
+    }),
+    defineField({
+      name: 'paymentIntentId',
+      title: 'Payment Intent ID',
+      type: 'string',
+      description: 'Stripe Payment Intent ID (for Stripe payments)',
     }),
     defineField({
       name: 'notes',

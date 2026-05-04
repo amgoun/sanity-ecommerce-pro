@@ -11,13 +11,17 @@ import shopData from "../Shop/shopData";
 import SingleGridItem from "../Shop/SingleGridItem";
 import SingleListItem from "../Shop/SingleListItem";
 import { Category } from "@/types/category";
+import { Product } from "@/types/product";
 
-const ShopWithSidebar = () => {
+interface ShopWithSidebarProps {
+  products: Product[];
+  categories: Category[];
+}
+
+const ShopWithSidebar = ({ products, categories }: ShopWithSidebarProps) => {
   const [productStyle, setProductStyle] = useState("grid");
   const [productSidebar, setProductSidebar] = useState(false);
   const [stickyMenu, setStickyMenu] = useState(false);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
 
   const handleStickyMenu = () => {
     if (window.scrollY >= 80) {
@@ -33,27 +37,6 @@ const ShopWithSidebar = () => {
     { label: "Old Products", value: "2" },
   ];
 
-  // Fetch categories from API
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const response = await fetch('/api/categories');
-        const result = await response.json();
-        
-        if (result.success) {
-          setCategories(result.data);
-        } else {
-          console.error('Failed to fetch categories:', result.error);
-        }
-      } catch (error) {
-        console.error('Error fetching categories:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCategories();
-  }, []);
 
   // Transform Sanity categories to match the expected format
   const transformedCategories = categories.map((category, index) => ({
@@ -277,11 +260,11 @@ const ShopWithSidebar = () => {
                     : "flex flex-col gap-7.5"
                 }`}
               >
-                {shopData.map((item, key) =>
+                {products.map((item, key) =>
                   productStyle === "grid" ? (
-                    <SingleGridItem item={item} key={key} />
+                    <SingleGridItem item={item} key={item._id} />
                   ) : (
-                    <SingleListItem item={item} key={key} />
+                    <SingleListItem item={item} key={item._id} />
                   )
                 )}
               </div>

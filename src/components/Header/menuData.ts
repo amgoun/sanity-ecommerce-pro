@@ -20,7 +20,7 @@ export const menuData: Menu[] = [
     path: "/contact",
   },
   {
-    id: 7,
+    id: 4,
     title: "Blog",
     newTab: false,
     path: "/blog",

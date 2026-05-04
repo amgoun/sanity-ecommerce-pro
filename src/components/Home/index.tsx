@@ -1,8 +1,10 @@
 import React from "react";
 import Hero from "./Hero";
-import Categories from "./Categories";
+import CategoriesServerWrapper from "../Server/CategoriesServerWrapper";
+import NewArrivalsServer from "../Server/NewArrivalsServer";
 import NewArrival from "./NewArrivals";
 import PromoBanner from "./PromoBanner";
+import BestSellersServer from "../Server/BestSellersServer";
 import BestSeller from "./BestSeller";
 import CounDown from "./Countdown";
 import Testimonials from "./Testimonials";
@@ -12,10 +14,14 @@ const Home = () => {
   return (
     <main>
       <Hero />
-      <Categories />
-      <NewArrival />
+      <CategoriesServerWrapper />
+      <NewArrivalsServer>
+        {(products) => <NewArrival products={products} />}
+      </NewArrivalsServer>
       <PromoBanner />
-      <BestSeller />
+      <BestSellersServer>
+        {(products) => <BestSeller products={products} />}
+      </BestSellersServer>
       <CounDown />
       <Testimonials />
       <Newsletter />
